@@ -1,0 +1,29 @@
+name: Update fuel prices
+
+on:
+  schedule:
+    # 07:00, 15:00 and 21:00 South African time, every day. Statements come out a few days
+    # before the first Wednesday; the script fails (and GitHub emails) if a month is missing.
+    - cron: "0 5,13,19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Read the latest gov.za statement
+        run: python update.py
+      - name: Commit new prices
+        run: |
+          if git diff --quiet prices.json; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Fuel prices from $(python -c 'import json;print(max(p["effective"] for p in json.load(open("prices.json"))["periods"]))')"
+          git push

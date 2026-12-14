@@ -1,0 +1,20 @@
+{
+  "country": "ZA",
+  "unit": "ZAR per litre",
+  "note": "Official South African fuel prices. Diesel is the 0.005% (50 ppm) wholesale price; petrol 93/95 are pump prices. Prices change on the first Wednesday of every month. Updated automatically from the Minister's statements on gov.za.",
+  "updated": "2026-12-14",
+  "periods": [
+    {
+      "effective": "2026-11-04",
+      "statement": "https://www.gov.za/news/media-statements/minister-gwede-mantashe-announces-adjustment-fuel-prices-effective-4-0",
+      "coast": {"diesel50": 30.83, "petrol93": 29.08, "petrol95": 29.37},
+      "inland": {"diesel50": 31.60, "petrol93": 29.87, "petrol95": 30.24}
+    },
+    {
+      "effective": "2026-12-02",
+      "statement": "https://www.gov.za/news/media-statements/minister-gwede-mantashe-announces-adjustment-fuel-prices-effective-2-1",
+      "coast": {"diesel50": 29.89, "petrol93": 25.56, "petrol95": 25.85},
+      "inland": {"diesel50": 30.66, "petrol93": 26.35, "petrol95": 26.72}
+    }
+  ]
+}
