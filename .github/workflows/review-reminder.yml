@@ -1,0 +1,34 @@
+name: Six-monthly review reminder
+
+on:
+  schedule:
+    # 10 January and 10 July, 08:00 South African time
+    - cron: "0 6 10 1,7 *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open the review issue (GitHub emails the owner)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create -R "$GITHUB_REPOSITORY" \
+            --title "Fuel price review $(date +%Y-%m)" \
+            --body "$(cat <<'BODY'
+          Six-monthly check of the SA fuel price feed and the ROOIVONK app's price logic.
+
+          - [ ] Every month since the last review has a period in prices.json on its first-Wednesday date
+          - [ ] Spot-check two months against the gov.za statements and a published price table
+          - [ ] Recent runs of "Update fuel prices" are green (or failures were dealt with)
+          - [ ] update.py still reads the gov.za statements (gov.za page format unchanged)
+          - [ ] App fallback prices (ZaPriceBook.BUNDLED in Rooivonk-Dashboard) are less than 3 months behind
+          - [ ] Any new fuel grade, zone or levy change that the feed should model
+
+          Tip: ask Claude Code to "run the fuel price review" in the Rooivonk-Dashboard folder.
+          BODY
+          )"
